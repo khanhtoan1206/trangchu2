@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Khám phá Du lịch - Travel Tours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="https://dainam.edu.vn/pic/New/images/2(2).png" alt="logo" class="logo-img">
+      <span class="ms-2 brand-name">Khánh Toàn</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarMenu" aria-controls="navbarMenu"
+            aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link text-white" href="#">HOME</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#tour-list-section" data-i18n="tours">TOURS</a></li>
+
+        <li class="nav-item mx-2">
+            <select id="language-switcher" class="form-select form-select-sm bg-dark text-white">
+                <option value="vi">VIE</option>
+                <option value="en">ENG</option>
+            </select>
+        </li>
+
+        <li class="nav-item">
+            <button id="dark-mode-toggle" class="btn btn-outline-light ms-2"> Dark Mode</button>
+        </li>
+
+        <li class="nav-item">
+            <a class="btn btn-sm btn-outline-warning mx-2 button-effect" href="#">
+                <i class="fas fa-user"></i> Login/Register
+            </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<header>
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+      <div class="carousel-inner hero-section">
+          <div class="carousel-item active" style="background-image: url('https://booking.pystravel.vn/wp-content/uploads/2018/06/28071000_1606481882721429_8147843716531251685_o.jpg');">
+              <div class="carousel-caption d-flex align-items-center justify-content-center h-100">
+                  <div>
+                      <h2 data-i18n="hero_sub">Khám phá vẻ đẹp Việt Nam</h2>
+                      <h1 data-i18n="hero_title">Với các Tour Du lịch trọn gói</h1>
+                      <button class="btn btn-warning btn-lg mt-3 button-effect" onclick="document.getElementById('tour-list-section').scrollIntoView()" data-i18n="see_tours">XEM TOURS</button>
+                  </div>
+              </div>
+          </div>
+          <div class="carousel-item" style="background-image: url('https://www.jaybranding.com/wp-content/uploads/2023/03/KJJ_1687.jpg');">
+              <div class="carousel-caption d-flex align-items-center justify-content-center h-100">
+                  <div>
+                      <h2 data-i18n="hero_sub2">Hành trình của bạn</h2>
+                      <h1 data-i18n="hero_title2">Đang chờ đợi</h1>
+                      <button class="btn btn-warning btn-lg mt-3 button-effect" data-i18n="book_now">ĐẶT NGAY</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+      </button>
+  </div>
+</header>
+
+<div class="container search-bar-container bg-light p-3 my-4 rounded shadow-sm">
+  <div class="row g-3">
+    <div class="col-md-3">
+      <input type="text" class="form-control" id="tour-name-search" placeholder="Tên Tour" data-i18n-placeholder="placeholder_name">
+    </div>
+    <div class="col-md-3">
+      <select class="form-select" id="destination-filter">
+        <option value="">{{destination_label}}</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" id="price-filter">
+        <option value="">{{price_label}}</option>
+        <option value="asc" data-i18n="price_asc">Giá tăng dần</option>
+        <option value="desc" data-i18n="price_desc">Giá giảm dần</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <input type="number" class="form-control" id="duration-search" placeholder="Thời lượng (ngày)" data-i18n-placeholder="placeholder_duration">
+    </div>
+    <div class="col-md-1">
+      <button class="btn btn-warning w-100 button-effect" id="apply-filter-btn" data-i18n="search_btn">Tìm</button>
+    </div>
+    <div class="col-md-1">
+      <button class="btn btn-outline-secondary w-100 button-effect" id="reset-filter-btn" data-i18n="reset_btn">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="container my-5" id="tour-list-section">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 data-i18n="popular_tours">CÁC TOUR PHỔ BIẾN NHẤT</h2>
+    <div class="d-flex gap-2">
+      <button class="btn btn-info text-white button-effect" id="view-favorites-btn" data-bs-toggle="modal" data-bs-target="#favoritesModal">
+        <i class="fas fa-heart"></i> <span data-i18n="favorites">Yêu thích</span> (<span id="fav-count">0</span>)
+      </button>
+    </div>
+  </div>
+
+  <div id="tour-list" class="row row-cols-1 row-cols-md-4 g-4"></div>
+</div>
+
+
+<div class="modal fade" id="favoritesModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" data-i18n="favorites_list">Danh sách Tour Yêu thích</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul id="favorite-list" class="list-group"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 99999;">
+  <div id="liveToast" class="toast" role="alert">
+    <div class="toast-header bg-success text-white">
+      <strong class="me-auto" id="toast-title">Thông báo</strong>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+    </div>
+    <div class="toast-body" id="toast-body">Nội dung thông báo</div>
+  </div>
+</div>
+
+
+<footer class="bg-light text-dark mt-5">
+  <div class="container py-4">
+    <div class="row">
+      <div class="col-md-4">
+        <h5>Khánh Toàn</h5>
+        <p> Gầm Cao Máy Thoáng Giáng Thể </p>
+      </div>
+      <div class="col-md-4">
+        <h6 data-i18n="contact">Liên hệ</h6>
+        <p><i class="fas fa-phone"></i> 0358115606</p>
+        <p><i class="fas fa-envelope"></i> .com</p>
+      </div>
+      <div class="col-md-4">
+        <h6 data-i18n="follow">Theo dõi</h6>
+        <a class="" href="#"><i class="fab fa-facebook fa-lg"></i></a>
+        <a class="" href="#"><i class="fab fa-instagram fa-lg"></i></a>
+        <a class="" href="#"><i class="fab fa-twitter fa-lg"></i></a>
+      </div>
+    </div>
+    <div class="text-center mt-3">
+      <small> <span id="year"></span> Khánh Toàn. Thanks</small>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+<script src="script.js"></script>
+</body>
+</html>
